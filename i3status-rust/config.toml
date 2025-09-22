@@ -1,0 +1,62 @@
+icons_format = "{icon}"
+
+[theme]
+theme = "srcery"
+[theme.overrides]
+#idle_bg = "#123456"
+#idle_fg = "#abcdef"
+
+[icons]
+icons = "material-nf"
+[icons.overrides]
+#bat = ["|E|", "\U000f007d", "|=|", "|F|"]
+bat_charging = "\U000f0084"
+
+
+[[block]]
+block = "packages"
+interval = 1800
+package_manager = ["apt"]
+format = " $icon $apt pkgs"
+#format_singular = " $icon One update available "
+format_up_to_date = " $icon 0 pkgs"
+[[block.click]]
+# shows dmenu with cached available updates. Any dmenu alternative should also work.
+button = "left"
+cmd = "APT_CONFIG=/tmp/i3rs-apt/apt.conf apt list --upgradable | tail -n +2 | rofi -dmenu"
+[[block.click]]
+# Updates the block on right click
+button = "right"
+update = true
+
+
+
+[[block]]
+block = "focused_window"
+[block.format]
+full = " $title.str(max_w:15) | Missing "
+short = " $title.str(max_w:10) | Missing "
+
+[[block]]
+block = "sound"
+[[block.click]]
+button = "left"
+cmd = "amixer"
+
+
+
+[[block]]
+block = "battery"
+format = " $icon $percentage "
+
+
+[[block]]
+block = "time"
+interval = 5
+format = "\uf073 $timestamp.datetime(f:'%a, %b %m \uf017 %I:%M %p') "
+
+
+# for showing wifi 
+#[[block]]
+#block = "net"
+#format = " $icon $ssid $signal_strength"

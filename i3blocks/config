@@ -1,0 +1,111 @@
+# i3blocks config file
+#
+# Please see man i3blocks for a complete reference!
+# The man page is also hosted at http://vivien.github.io/i3blocks
+#
+# List of valid properties:
+#
+# align
+# color
+# command
+# full_text
+# instance
+# interval
+# label
+# min_width
+# name
+# separator
+# separator_block_width
+# short_text
+# signal
+# urgent
+
+# Global properties
+#
+# The top properties below are applied to every block, but can be overridden.
+# Each block command defaults to the script name to avoid boilerplate.
+# Change $SCRIPT_DIR to the location of your scripts!
+command=$SCRIPT_DIR/$BLOCK_NAME
+separator_block_width=15
+markup=none
+
+
+
+[i3-focusedwindow]
+label=[]
+command=$SCRIPT_DIR/i3-focusedwindow/i3-focusedwindow
+interval=persist
+
+[apt-upgrades]
+#command=$SCRIPT_DIR/apt-upgrades/apt-upgrades
+#interval=3600
+#PENDING_SYMBOL="\uf021 "
+#SYMBOL_ONLY=0
+#ALWAYS_PRINT=1
+#PENDING_COLOR="#00FF00"
+#NONPENDING_COLOR="#FFFFFF"
+
+# Volume indicator
+#
+# The first parameter sets the step (and units to display)
+# The second parameter overrides the mixer selection
+# See the script for details.
+
+[volume]
+command=$SCRIPT_DIR/volume/volume
+label=♪
+#label=VOL
+interval=once
+signal=10
+#STEP=5%
+
+# Battery indicator
+#
+# The battery instance defaults to 0.
+[battery]
+command= $SCRIPT_DIR/battery/battery
+#label=BAT
+label=⚡
+interval=30
+
+# Date Time
+#
+[date]
+command=date '+%D'
+interval=5
+
+[time]
+command=date  '+%I:%M %p'
+interval=5
+
+# Generic media player support
+#
+# This displays "ARTIST - SONG" if a music is playing.
+# Supported players are: spotify, vlc, audacious, xmms2, mplayer, and others.
+# Set to %any to automatically pick (Requires playerctl >=2.1.1)
+#[mediaplayer]
+# This picks any player, with vlc as first, and spotify as last choice
+#instance=vlc,%any,spotify
+#interval=5
+#signal=10
+
+# Key indicators
+#
+# Add the following bindings to i3 config file:
+#
+# bindsym --release Caps_Lock exec pkill -SIGRTMIN+11 i3blocks
+# bindsym --release Num_Lock  exec pkill -SIGRTMIN+11 i3blocks
+#[keyindicator]
+#KEY=CAPS
+#markup=pango
+#interval=once
+#signal=11
+
+#[keyindicator]
+#KEY=NUM
+#markup=pango
+#interval=once
+#signal=11
+
+# THINGS WE MAY NEED TO ADD FOR LINUX THINKPAD
+# KEYBOARD BACKLIGHT, BRIGHTNESS INDICATOR OR LEVEL, APT UPDATES, BETTER CALENDAR, SHUTDOWN MENU
